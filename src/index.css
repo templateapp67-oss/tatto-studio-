@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bone-50 text-ink-900 font-sans antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #1a1815;
+    color: #f3efe7;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+  input,
+  select,
+  textarea {
+    @apply font-sans;
+  }
+  button {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-widest-3 text-ink-500 font-medium;
+  }
+
+  .display-xl {
+    @apply font-display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] tracking-tight;
+  }
+
+  .display-lg {
+    @apply font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.02] tracking-tight;
+  }
+
+  .display-md {
+    @apply font-display text-[clamp(1.5rem,2.4vw,2.25rem)] leading-tight tracking-tight;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-6 py-3 text-sm font-medium text-bone-50 transition-all duration-300 hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-lift focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-900 focus-visible:ring-offset-2 focus-visible:ring-offset-bone-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-900/15 bg-white px-6 py-3 text-sm font-medium text-ink-900 transition-all duration-300 hover:border-ink-900/40 hover:-translate-y-0.5 hover:shadow-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-ink-900;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:text-ink-900 hover:bg-ink-900/5;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-ink-900/10 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition-shadow focus:outline-none focus:border-ink-900/30 focus:ring-4 focus:ring-ink-900/5;
+  }
+
+  .label {
+    @apply block text-xs font-medium uppercase tracking-widest-2 text-ink-500 mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-widest-2;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-900/10 bg-white shadow-soft;
+  }
+
+  .hairline {
+    @apply border-ink-900/10;
+  }
+
+  .grain {
+    background-image: radial-gradient(rgba(15, 14, 12, 0.06) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  .scroll-fade {
+    mask-image: linear-gradient(to bottom, black 85%, transparent);
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom focus rings on date input on iOS */
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
